@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<!-- Mirrored from leafy-halva-6d7325.netlify.app/mywork.html by HTTrack Website Copier/3.x [XR&CO'2014], Sun, 26 Oct 2025 03:12:39 GMT -->
+<!-- Added by HTTrack --><meta http-equiv="content-type" content="text/html;charset=UTF-8" /><!-- /Added by HTTrack -->
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>D-Codes - My Work</title>
+    <style>
+        body {
+            display: flex;
+            flex-direction: column; /* Stack elements vertically */
+            justify-content: center;
+            align-items: center;
+            min-height: 1500vh; /* Increased height to enable scrolling */
+            margin: 0;
+            position: relative; /* To position other elements absolutely */
+            font-family: Arial, sans-serif; /* Set font to Arial */
+            cursor: none; /* Hide default cursor */
+            overflow-x: hidden; /* Hide horizontal overflow */
+            overflow-y: scroll; /* Enable vertical scrolling */
+        }
+
+        /* White background behind the video */
+        .video-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background-color: white; /* White background color */
+            z-index: -2; /* Ensure it’s behind the video but above the body */
+        }
+
+        video {
+            position: fixed; /* Changed from absolute to fixed */
+            top: 50%;
+            left: 50%;
+            width: 100vw; /* Ensure it takes full viewport width */
+            height: 100vh; /* Ensure it takes full viewport height */
+            object-fit: cover; /* Ensure the video covers the entire viewport */
+            transform: translate(-50%, -50%) scale(1); /* Center the video */
+            transition: transform 0.3s ease; /* Smooth transition for zoom effect */
+            z-index: -1; /* Ensure video is behind the text */
+        }
+
+        .side-text {
+            font-family: Arial, sans-serif;
+            text-transform: uppercase;
+            font-size: 1em;
+            color: rgb(255, 255, 255); /* Set text color to white */
+            mix-blend-mode: difference; /* Apply blending mode */
+            z-index: 2; /* Ensure text is in front */
+            cursor: none; /* Ensure text doesn't show a pointer cursor */
+            position: fixed; /* Fixed positioning */
+            padding: 10px; /* Add padding for better click area */
+        }
+
+        #contact {
+            bottom: 20px;
+            right: 20px;
+        }
+
+        #about {
+            top: 20px;
+            right: 20px;
+        }
+
+        #home {
+            top: 20px;
+            left: 20px;
+        }
+
+        #mywork {
+            bottom: 20px;
+            left: 20px;
+        }
+
+        .cursor-box {
+            width: 15px;
+            height: 15px;
+            background-color: rgb(255, 255, 255); /* Box color */
+            position: fixed; /* Use fixed positioning */
+            mix-blend-mode: difference; /* Apply blending mode */
+            pointer-events: none; /* Ensure box does not interfere with pointer events */
+            z-index: 3; /* Ensure cursor box is in front */
+            transform: translate(-50%, -50%); /* Center the box at the cursor */
+        }
+
+        .content {
+            /* Add padding to make space for scroll */
+            padding-top: 60px;
+            padding-bottom: 60px;
+        }
+    </style>
+</head>
+<body>
+    <div class="video-container"></div>
+    <video id="backgroundVideo" autoplay muted loop>
+        <source src="my work trailer1.mp4" type="video/mp4">
+        Your browser does not support the video tag.
+    </video>
+    <div class="side-text" id="home">Home</div>
+    <div class="side-text" id="contact">Contact</div>
+    <div class="side-text" id="about">About me</div>
+    <div class="side-text" id="mywork">My Work</div>
+    <div class="cursor-box" id="cursorBox"></div>
+    
+    <!-- Include Baffle.js library -->
+    <script src="../cdn.jsdelivr.net/npm/baffle%400.3.6/dist/baffle.min.js"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            // Hover animation for contact
+            const contact = baffle("#contact");
+            contact.set({
+                characters: 'ADFRT234',
+                speed: 50
+            });
+            const contactElement = document.getElementById("contact");
+            contactElement.addEventListener("mouseenter", () => {
+                contact.start();
+                setTimeout(() => {
+                    contact.reveal(1000); // Short baffle animation duration on hover
+                }, 100); // Slight delay for baffle animation
+            });
+            contactElement.addEventListener("mouseleave", () => {
+                contact.reveal(0); // Stop baffle animation and show original text
+            });
+
+            // Hover animation for about
+            const about = baffle("#about");
+            about.set({
+                characters: 'ADFRT234',
+                speed: 50
+            });
+            const aboutElement = document.getElementById("about");
+            aboutElement.addEventListener("mouseenter", () => {
+                about.start();
+                setTimeout(() => {
+                    about.reveal(1000); // Short baffle animation duration on hover
+                }, 100); // Slight delay for baffle animation
+            });
+            aboutElement.addEventListener("mouseleave", () => {
+                about.reveal(0); // Stop baffle animation and show original text
+            });
+
+            // Hover animation for home
+            const home = baffle("#home");
+            home.set({
+                characters: 'ADFRT234',
+                speed: 50
+            });
+            const homeElement = document.getElementById("home");
+            homeElement.addEventListener("mouseenter", () => {
+                home.start();
+                setTimeout(() => {
+                    home.reveal(1000); // Short baffle animation duration on hover
+                }, 100); // Slight delay for baffle animation
+            });
+            homeElement.addEventListener("mouseleave", () => {
+                home.reveal(0); // Stop baffle animation and show original text
+            });
+
+            // Hover animation for mywork
+            const mywork = baffle("#mywork");
+            mywork.set({
+                characters: 'ADFRT234',
+                speed: 50
+            });
+            const myworkElement = document.getElementById("mywork");
+            myworkElement.addEventListener("mouseenter", () => {
+                mywork.start();
+                setTimeout(() => {
+                    mywork.reveal(1000); // Short baffle animation duration on hover
+                }, 100); // Slight delay for baffle animation
+            });
+            myworkElement.addEventListener("mouseleave", () => {
+                mywork.reveal(0); // Stop baffle animation and show original text
+            });
+                                    // Navigation to Home page
+                                    homeElement.addEventListener("click", () => {
+                window.location.href = 'index-2.html'; // Navigate to the home.html page
+            });
+
+            // Navigation to About page
+            aboutElement.addEventListener("click", () => {
+                window.location.href = 'about.html'; // Navigate to the about.html page
+            });
+
+            // Navigation to Contact page
+            contactElement.addEventListener("click", () => {
+                window.location.href = 'contact.html'; // Navigate to the contact.html page
+            });
+
+            // Navigation to My Work page
+            myworkElement.addEventListener("click", () => {
+                window.location.href = 'mywork.html'; // Navigate to the mywork.html page
+            });
+
+
+            // Update cursor position
+            const cursorBox = document.getElementById("cursorBox");
+
+            document.addEventListener("mousemove", (e) => {
+                cursorBox.style.left = `${e.clientX}px`;
+                cursorBox.style.top = `${e.clientY}px`;
+            });
+
+            // Reverse zoom effect on scroll
+            window.addEventListener("scroll", () => {
+                const scrollPosition = window.scrollY;
+                const scale = 1 - (scrollPosition / 21000); // Decrease scale as you scroll down
+                document.getElementById("backgroundVideo").style.transform = `translate(-50%, -50%) scale(${Math.max(scale, 0.5)})`; // Apply zoom out effect with a minimum scale limit
+            });
+        });
+    </script>
+</body>
+
+<!-- Mirrored from leafy-halva-6d7325.netlify.app/mywork.html by HTTrack Website Copier/3.x [XR&CO'2014], Sun, 26 Oct 2025 03:12:40 GMT -->
+</html>

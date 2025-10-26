@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<!-- Mirrored from leafy-halva-6d7325.netlify.app/about.html by HTTrack Website Copier/3.x [XR&CO'2014], Sun, 26 Oct 2025 03:12:39 GMT -->
+<!-- Added by HTTrack --><meta http-equiv="content-type" content="text/html;charset=UTF-8" /><!-- /Added by HTTrack -->
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>index</title>
+    <style>
+        body {
+            display: flex;
+            flex-direction: column; /* Stack elements vertically */
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            background: linear-gradient(45deg, #ffffff, #f0f0f0); /* Subtle gradient background */
+            position: relative; /* To position other elements absolutely */
+            font-family: Arial, sans-serif; /* Set font to Arial */
+            cursor: none; /* Hide default cursor */
+        }
+
+        .center-text {
+            font-family: Arial, sans-serif; /* Set font to Arial */
+            text-transform: uppercase;
+            font-size: 1em;
+            color: rgb(255, 255, 255); /* Set text color to white */
+            mix-blend-mode: difference; /* Apply blending mode */
+            text-align: center; /* Center text alignment */
+            max-width: 80%; /* Limit the width of the text */
+            line-height: 1.6; /* Increase line height for better readability */
+            padding: 20px;
+            border: 2px solid rgba(255, 255, 255, 0); /* Light white border */
+            border-radius: 10px; /* Rounded corners */
+            background: rgba(130, 5, 5, 0); /* Semi-transparent black background */
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0); /* Subtle shadow */
+            z-index: 2; /* Ensure text is in front */
+        }
+
+        .side-text {
+            font-family: Arial, sans-serif;
+            text-transform: uppercase;
+            font-size: 1em;
+            color: rgb(255, 255, 255); /* Set text color to white */
+            mix-blend-mode: difference; /* Apply blending mode */
+            z-index: 2; /* Ensure text is in front */
+        }
+
+        #contact {
+            position: absolute;
+            bottom: 20px;
+            right: 20px;
+        }
+
+        #about {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+        }
+
+        #home {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+        }
+
+        #mywork {
+            position: absolute;
+            bottom: 20px;
+            left: 20px;
+        }
+
+        .cursor-box {
+            width: 15px;
+            height: 15px;
+            background-color: rgb(255, 255, 255); /* Box color */
+            position: absolute;
+            mix-blend-mode: difference; /* Apply blending mode */
+            pointer-events: none; /* Ensure box does not interfere with pointer events */
+            transform: translate(-50%, -50%); /* Center the cursor */
+            z-index: 3; /* Ensure cursor box is in front */
+        }
+    </style>
+</head>
+<body>
+    <div class="side-text" id="home">Home</div>
+    <div class="center-text" id="text">
+        Welcome to my creative space! I'm Devansh Dabral,
+         Full Stack Developer | Turning ideas into interactive web experiences | Skilled in frontend & backend development.
+    </div>
+    <div class="side-text" id="contact">Contact</div>
+    <div class="side-text" id="about">About me</div>
+    <div class="side-text" id="mywork">My Work</div>
+    <div class="cursor-box" id="cursorBox"></div>
+    
+    <!-- Include Baffle.js library -->
+    <script src="../cdn.jsdelivr.net/npm/baffle%400.3.6/dist/baffle.min.js"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            // Initialize Baffle.js for center text
+            const text = baffle("#text");
+            text.set({
+                characters: 'ADFRaXXZXCC4BICOWJC',
+                speed: 60
+            });
+            text.start();
+            text.reveal(1000);
+
+            // Hover animation for contact
+            const contact = baffle("#contact");
+            contact.set({
+                characters: 'AD81937U1-3',
+                speed: 50
+            });
+            const contactElement = document.getElementById("contact");
+            contactElement.addEventListener("mouseenter", () => {
+                contact.start();
+                setTimeout(() => {
+                    contact.reveal(1000); // Short baffle animation duration on hover
+                }, 100); // Slight delay for baffle animation
+            });
+            contactElement.addEventListener("mouseleave", () => {
+                contact.reveal(0); // Stop baffle animation and show original text
+            });
+
+            // Hover animation for about
+            const about = baffle("#about");
+            about.set({
+                characters: 'ADFRT2CSSVSV4',
+                speed: 50
+            });
+            const aboutElement = document.getElementById("about");
+            aboutElement.addEventListener("mouseenter", () => {
+                about.start();
+                setTimeout(() => {
+                    about.reveal(1000); // Short baffle animation duration on hover
+                }, 100); // Slight delay for baffle animation
+            });
+            aboutElement.addEventListener("mouseleave", () => {
+                about.reveal(0); // Stop baffle animation and show original text
+            });
+
+            // Hover animation for home
+            const home = baffle("#home");
+            home.set({
+                characters: 'ADFRT2.JEN 34',
+                speed: 50
+            });
+            const homeElement = document.getElementById("home");
+            homeElement.addEventListener("mouseenter", () => {
+                home.start();
+                setTimeout(() => {
+                    home.reveal(1000); // Short baffle animation duration on hover
+                }, 100); // Slight delay for baffle animation
+            });
+            homeElement.addEventListener("mouseleave", () => {
+                home.reveal(0); // Stop baffle animation and show original text
+            });
+
+            // Hover animation for mywork
+            const mywork = baffle("#mywork");
+            mywork.set({
+                characters: 'AWKFMWOFMW34',
+                speed: 50
+            });
+            const myworkElement = document.getElementById("mywork");
+            myworkElement.addEventListener("mouseenter", () => {
+                mywork.start();
+                setTimeout(() => {
+                    mywork.reveal(1000); // Short baffle animation duration on hover
+                }, 100); // Slight delay for baffle animation
+            });
+            myworkElement.addEventListener("mouseleave", () => {
+                mywork.reveal(0); // Stop baffle animation and show original text
+            });
+
+            // Navigation to Home page
+            homeElement.addEventListener("click", () => {
+                window.location.href = 'index-2.html'; // Navigate to the home.html page
+            });
+
+            // Navigation to About page
+            aboutElement.addEventListener("click", () => {
+                window.location.href = 'about.html'; // Navigate to the about.html page
+            });
+
+            // Navigation to Contact page
+            contactElement.addEventListener("click", () => {
+                window.location.href = 'contact.html'; // Navigate to the contact.html page
+            });
+
+            // Navigation to My Work page
+            myworkElement.addEventListener("click", () => {
+                window.location.href = 'mywork.html'; // Navigate to the mywork.html page
+            });
+
+            // Update cursor position
+            const cursorBox = document.getElementById("cursorBox");
+
+            document.addEventListener("mousemove", (e) => {
+                cursorBox.style.left = `${e.clientX}px`;
+                cursorBox.style.top = `${e.clientY}px`;
+            });
+        });
+    </script>
+</body>
+
+<!-- Mirrored from leafy-halva-6d7325.netlify.app/about.html by HTTrack Website Copier/3.x [XR&CO'2014], Sun, 26 Oct 2025 03:12:39 GMT -->
+</html>

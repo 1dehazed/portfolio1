@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<!-- Mirrored from leafy-halva-6d7325.netlify.app/contact.html by HTTrack Website Copier/3.x [XR&CO'2014], Sun, 26 Oct 2025 03:12:39 GMT -->
+<!-- Added by HTTrack --><meta http-equiv="content-type" content="text/html;charset=UTF-8" /><!-- /Added by HTTrack -->
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>D-Codes</title>
+    <style>
+        body {
+            display: flex;
+            flex-direction: column; /* Stack elements vertically */
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            background: linear-gradient(45deg, #ffffff, #f0f0f0); /* Subtle gradient background */
+            position: relative; /* To position other elements absolutely */
+            font-family: Arial, sans-serif; /* Set font to Arial */
+            cursor: none; /* Hide default cursor */
+        }
+
+        .center-links {
+            display: flex;
+            flex-direction: row; /* Arrange links horizontally */
+            align-items: center;
+            gap: 20px; /* Space between the links */
+            margin-bottom: 20px; /* Space below the links */
+        }
+
+        .link {
+            font-family: Arial, sans-serif;
+            text-transform: uppercase;
+            font-size: 1.2em;
+            color: rgb(255, 255, 255); /* Set text color to white */
+            mix-blend-mode: difference; /* Apply blending mode */
+            text-align: center; /* Center text alignment */
+            padding: 10px 20px;
+            border: 2px solid rgba(255, 255, 255, 0); /* Light white border */
+            border-radius: 10px; /* Rounded corners */
+            background: rgba(130, 5, 5, 0); /* Semi-transparent black background */
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0); /* Subtle shadow */
+            z-index: 2; /* Ensure links are in front */
+            text-decoration: none; /* Remove underline from links */
+            cursor: none; /* Remove pointer cursor on hover */
+        }
+
+        .side-text {
+            font-family: Arial, sans-serif;
+            text-transform: uppercase;
+            font-size: 1em;
+            color: rgb(255, 255, 255); /* Set text color to white */
+            mix-blend-mode: difference; /* Apply blending mode */
+            z-index: 2; /* Ensure text is in front */
+            cursor: none; /* Ensure text doesn't show a pointer cursor */
+        }
+
+        #contact {
+            position: absolute;
+            bottom: 20px;
+            right: 20px;
+        }
+
+        #about {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+        }
+
+        #home {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+        }
+
+        #mywork {
+            position: absolute;
+            bottom: 20px;
+            left: 20px;
+        }
+
+        .cursor-box {
+            width: 15px;
+            height: 15px;
+            background-color: rgb(255, 255, 255); /* Box color */
+            position: absolute;
+            mix-blend-mode: difference; /* Apply blending mode */
+            pointer-events: none; /* Ensure box does not interfere with pointer events */
+            transform: translate(-50%, -50%); /* Center the cursor */
+            z-index: 3; /* Ensure cursor box is in front */
+        }
+    </style>
+</head>
+<body>
+    <div class="side-text" id="home">Home</div>
+    <div class="center-links">
+        <a href="https://www.behance.net/devanshdabral" class="link" id="behance">Behance</a>
+        <a href="https://www.linkedin.com/in/devansh-dabral-783999231/" class="link" id="linkedin">LinkedIn</a>
+        <a href="https://www.instagram.com/d3v4nshh/" class="link" id="instagram">Instagram</a>
+        <a href="mailto:your.devadabral725@gmail.com" class="link" id="gmail">Gmail</a>
+    </div>
+    <div class="side-text" id="contact">Contact</div>
+    <div class="side-text" id="about">About me</div>
+    <div class="side-text" id="mywork">My Work</div>
+    <div class="cursor-box" id="cursorBox"></div>
+    
+    <!-- Include Baffle.js library -->
+    <script src="../cdn.jsdelivr.net/npm/baffle%400.3.6/dist/baffle.min.js"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            // Hover animation for contact
+            const contact = baffle("#contact");
+            contact.set({
+                characters: 'ADFRTSVSV4',
+                speed: 50
+            });
+            const contactElement = document.getElementById("contact");
+            contactElement.addEventListener("mouseenter", () => {
+                contact.start();
+                setTimeout(() => {
+                    contact.reveal(1000); // Short baffle animation duration on hover
+                }, 100); // Slight delay for baffle animation
+            });
+            contactElement.addEventListener("mouseleave", () => {
+                contact.reveal(0); // Stop baffle animation and show original text
+            });
+
+            // Hover animation for about
+            const about = baffle("#about");
+            about.set({
+                characters: 'ADFRT23578050',
+                speed: 50
+            });
+            const aboutElement = document.getElementById("about");
+            aboutElement.addEventListener("mouseenter", () => {
+                about.start();
+                setTimeout(() => {
+                    about.reveal(1000); // Short baffle animation duration on hover
+                }, 100); // Slight delay for baffle animation
+            });
+            aboutElement.addEventListener("mouseleave", () => {
+                about.reveal(0); // Stop baffle animation and show original text
+            });
+
+            // Hover animation for home
+            const home = baffle("#home");
+            home.set({
+                characters: 'ADFREVEE4',
+                speed: 50
+            });
+            const homeElement = document.getElementById("home");
+            homeElement.addEventListener("mouseenter", () => {
+                home.start();
+                setTimeout(() => {
+                    home.reveal(1000); // Short baffle animation duration on hover
+                }, 100); // Slight delay for baffle animation
+            });
+            homeElement.addEventListener("mouseleave", () => {
+                home.reveal(0); // Stop baffle animation and show original text
+            });
+
+            // Hover animation for mywork
+            const mywork = baffle("#mywork");
+            mywork.set({
+                characters: 'ABRUHALAD234',
+                speed: 50
+            });
+            const myworkElement = document.getElementById("mywork");
+            myworkElement.addEventListener("mouseenter", () => {
+                mywork.start();
+                setTimeout(() => {
+                    mywork.reveal(1000); // Short baffle animation duration on hover
+                }, 100); // Slight delay for baffle animation
+            });
+            myworkElement.addEventListener("mouseleave", () => {
+                mywork.reveal(0); // Stop baffle animation and show original text
+            });
+
+            // Hover animation for links with Baffle.js
+            const behance = baffle("#behance");
+            behance.set({
+                characters: 'ADFRT234',
+                speed: 50
+            });
+            behance.start();
+            behance.reveal(1000); // Initial Baffle.js animation
+            const linkedin = baffle("#linkedin");
+            linkedin.set({
+                characters: 'ADFWVEVEV',
+                speed: 50
+            });
+            linkedin.start();
+            linkedin.reveal(1000); // Initial Baffle.js animation
+            const instagram = baffle("#instagram");
+            instagram.set({
+                characters: 'ADEVEVWWFEV',
+                speed: 50
+            });
+            instagram.start();
+            instagram.reveal(1000); // Initial Baffle.js animation
+            const gmail = baffle("#gmail");
+            gmail.set({
+                characters: 'ADBAUHDGB1234',
+                speed: 50
+            });
+            gmail.start();
+            gmail.reveal(1000); // Initial Baffle.js animation
+
+            // Hover animation for links
+            const links = document.querySelectorAll(".link");
+            links.forEach(link => {
+                const baffleInstance = baffle(link);
+                baffleInstance.set({
+                    characters: 'AD20IRJO34',
+                    speed: 50
+                });
+                link.addEventListener("mouseenter", () => {
+                    baffleInstance.start();
+                    setTimeout(() => {
+                        baffleInstance.reveal(1000); // Short baffle animation duration on hover
+                    }, 100); // Slight delay for baffle animation
+                });
+                link.addEventListener("mouseleave", () => {
+                    baffleInstance.reveal(0); // Stop baffle animation and show original text
+                });
+            });
+
+            // Navigation to Home page
+            homeElement.addEventListener("click", () => {
+                window.location.href = 'index-2.html'; // Navigate to the home.html page
+            });
+
+            // Navigation to About page
+            aboutElement.addEventListener("click", () => {
+                window.location.href = 'about.html'; // Navigate to the about.html page
+            });
+
+            // Navigation to Contact page
+            contactElement.addEventListener("click", () => {
+                window.location.href = 'contact.html'; // Navigate to the contact.html page
+            });
+
+            // Navigation to My Work page
+            myworkElement.addEventListener("click", () => {
+                window.location.href = 'mywork.html'; // Navigate to the mywork.html page
+            });
+
+            // Update cursor position
+            const cursorBox = document.getElementById("cursorBox");
+
+            document.addEventListener("mousemove", (e) => {
+                cursorBox.style.left = `${e.clientX}px`;
+                cursorBox.style.top = `${e.clientY}px`;
+            });
+        });
+    </script>
+</body>
+
+<!-- Mirrored from leafy-halva-6d7325.netlify.app/contact.html by HTTrack Website Copier/3.x [XR&CO'2014], Sun, 26 Oct 2025 03:12:39 GMT -->
+</html>
